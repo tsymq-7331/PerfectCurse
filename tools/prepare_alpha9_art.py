@@ -12,6 +12,14 @@ ASSETS = {
     "betrayal": "exec-65188dab-7275-4c77-8edd-44406c9587a4.png",
     "blank": "exec-f0d3566d-29ea-4f03-b1cd-a4ee8910e23a.png",
     "indoctrination": "exec-e25be354-effd-4a67-bb49-da57c332ddbf.png",
+    "assimilation": "exec-cb718b63-4646-4d60-ab60-7e930b330964.png",
+    "weightlessness": "exec-fb947f1b-50e2-410f-9cae-354345dc8d68.png",
+    "dissociation": "exec-d3988219-19f9-4dec-b76f-db3c73b20a28.png",
+    "brutality": "exec-b9ff9652-64c5-4aea-a17f-02a3df73b800.png",
+    "lust": "exec-63d63acf-031f-45e4-a6ed-27bb91e74123.png",
+    "prejudice": "exec-3085cca6-a8c1-48ec-ad56-9b5b0e340712.png",
+    "amnesia": "exec-8caab703-b57e-4c44-8863-807de4b91915.png",
+    "gluttony": "exec-52d7211f-4d63-4429-8eff-fb3ae3503a82.png",
 }
 
 source_dir = ROOT / "art_source" / "curses"
