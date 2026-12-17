@@ -1,0 +1,17 @@
+bin/
+obj/
+dist/
+.godot/
+.idea/
+.vs/
+.template_reference/
+.baselib_reference/
+.game_api_reference/
+.docx_review/
+node_modules/
+tools/
+上传到GitHub的源码/
+发布给玩家的Alpha测试包/
+.docx_review_extract.py
+inspect_workbook.mjs
+inspect_xlsx.py
