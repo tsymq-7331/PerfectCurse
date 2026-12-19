@@ -1,3 +1,4 @@
+using BaseLib.Utils;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Relics;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -6,9 +7,11 @@ using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models.Powers;
 using MegaCrit.Sts2.Core.Models.Relics;
+using MegaCrit.Sts2.Core.Models.RelicPools;
 
 namespace PerfectCurse.Relics.Cursed;
 
+[Pool(typeof(SharedRelicPool))]
 public sealed class CursedMarbleBag : CursedRelic<BagOfMarbles>
 {
     public override RelicRarity Rarity => RelicRarity.Common;

@@ -20,16 +20,25 @@ ASSETS = {
     "prejudice": "exec-3085cca6-a8c1-48ec-ad56-9b5b0e340712.png",
     "amnesia": "exec-8caab703-b57e-4c44-8863-807de4b91915.png",
     "gluttony": "exec-52d7211f-4d63-4429-8eff-fb3ae3503a82.png",
+    "selfabasement": "exec-69f88ef8-cfb6-4e15-89b8-29253340b600.png",
+    "selfdestruction": "exec-b227a940-35a3-4f04-b23e-f716bc03a7b3.png",
+    "maliciousinfusion": "exec-25522008-0abf-4653-964f-c57d6564c553.png",
 }
 
-source_dir = ROOT / "art_source" / "curses"
+POWER_ASSETS = {
+    "assimilationpower": "exec-b3886923-997f-4c9d-977e-d56b90279d6f.png",
+    "betrayalpower": "exec-a3d35ff2-7a28-4bde-829c-1f9febeb4f6f.png",
+}
+
 small_dir = ROOT / "PerfectCurse" / "images" / "card_portraits"
 big_dir = small_dir / "big"
-source_dir.mkdir(parents=True, exist_ok=True)
 small_dir.mkdir(parents=True, exist_ok=True)
 big_dir.mkdir(parents=True, exist_ok=True)
 
 for name, filename in ASSETS.items():
+    source_group = "character_cards" if name == "maliciousinfusion" else "curses"
+    source_dir = ROOT / "art_source" / source_group
+    source_dir.mkdir(parents=True, exist_ok=True)
     source = Image.open(GENERATED / filename).convert("RGB")
     source.save(source_dir / f"{name}.png")
 
@@ -48,3 +57,27 @@ for name, filename in ASSETS.items():
     portrait.resize((1000, 760), Image.Resampling.LANCZOS).save(big_dir / f"{name}.png")
     portrait.resize((250, 190), Image.Resampling.LANCZOS).save(small_dir / f"{name}.png")
     print(name, source.size, crop)
+
+power_source_dir = ROOT / "art_source" / "powers"
+power_dir = ROOT / "PerfectCurse" / "images" / "powers"
+power_big_dir = power_dir / "big"
+power_source_dir.mkdir(parents=True, exist_ok=True)
+power_dir.mkdir(parents=True, exist_ok=True)
+power_big_dir.mkdir(parents=True, exist_ok=True)
+
+for name, filename in POWER_ASSETS.items():
+    source = Image.open(GENERATED / filename).convert("RGBA")
+    source.save(power_source_dir / f"{name}.png")
+
+    small_thumb = source.copy()
+    small_thumb.thumbnail((60, 60), Image.Resampling.LANCZOS)
+    icon = Image.new("RGBA", (64, 64), (0, 0, 0, 0))
+    icon.alpha_composite(small_thumb, ((64 - small_thumb.width) // 2, (64 - small_thumb.height) // 2))
+    icon.save(power_dir / f"{name}.png")
+
+    big_thumb = source.copy()
+    big_thumb.thumbnail((240, 240), Image.Resampling.LANCZOS)
+    big_icon = Image.new("RGBA", (256, 256), (0, 0, 0, 0))
+    big_icon.alpha_composite(big_thumb, ((256 - big_thumb.width) // 2, (256 - big_thumb.height) // 2))
+    big_icon.save(power_big_dir / f"{name}.png")
+    print(name, small_thumb.size, big_thumb.size)

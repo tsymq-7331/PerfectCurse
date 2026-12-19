@@ -5,6 +5,7 @@ using MegaCrit.Sts2.Core.ValueProps;
 
 namespace PerfectCurse.Cards.Curses;
 
+[Pool(typeof(CurseCardPool))]
 public sealed class Brutality : PerfectCurseCard
 {
     public override IEnumerable<CardKeyword> CanonicalKeywords =>

@@ -14,7 +14,7 @@ public sealed class MaliciousInfusion : PerfectCurseContentCard
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [new DynamicVar("Summon", 5m)];
 
-    public MaliciousInfusion() : base(1, CardType.Skill, CardRarity.Rare, TargetType.Self) { }
+    public MaliciousInfusion() : base(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self) { }
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {

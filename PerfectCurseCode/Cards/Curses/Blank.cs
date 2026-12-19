@@ -5,14 +5,18 @@ using MegaCrit.Sts2.Core.Models;
 
 namespace PerfectCurse.Cards.Curses;
 
+[Pool(typeof(CurseCardPool))]
 public sealed class Blank : PerfectCurseCard, IImmediateCurseEffect
 {
+    public override IEnumerable<CardKeyword> CanonicalKeywords =>
+        base.CanonicalKeywords.Concat([CardKeyword.Eternal, CardKeyword.Innate, CardKeyword.Retain]);
+
     public override async Task AfterCardChangedPiles(
         CardModel card,
         PileType oldPileType,
         AbstractModel? clonedBy)
     {
-        if (card != this || Pile?.Type != PileType.Discard) return;
+        if (card != this || Pile?.Type != PileType.Exhaust) return;
 
         await CardPileCmd.Add(this, PileType.Draw, CardPilePosition.Top, this, false);
     }

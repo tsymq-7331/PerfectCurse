@@ -1,3 +1,4 @@
+using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Saves.Runs;
@@ -8,18 +9,28 @@ public interface ICursedRelic
 {
     bool IsRevealed { get; }
     LocString DisguiseDescription { get; }
+    LocString DisguiseEventDescription { get; }
+    LocString DisguiseDynamicDescription { get; }
+    LocString DisguiseDynamicEventDescription { get; }
     LocString DisguiseFlavor { get; }
+    HoverTip DisguiseHoverTip { get; }
+    IEnumerable<IHoverTip> DisguiseHoverTips { get; }
 }
 
 public abstract class CursedRelic<TDisguise> : PerfectCurseRelic, ICursedRelic
     where TDisguise : RelicModel, new()
 {
     [SavedProperty]
-    public bool IsRevealed { get; private set; }
+    public bool IsRevealed { get; protected set; }
 
     private static TDisguise Disguise => ModelDb.Relic<TDisguise>();
     public LocString DisguiseDescription => new("relics", $"{Disguise.Id.Entry}.description");
-    public LocString DisguiseFlavor => new("relics", $"{Disguise.Id.Entry}.flavor");
+    public LocString DisguiseEventDescription => new("relics", $"{Disguise.Id.Entry}.eventDescription");
+    public LocString DisguiseDynamicDescription => Disguise.DynamicDescription;
+    public LocString DisguiseDynamicEventDescription => Disguise.DynamicEventDescription;
+    public LocString DisguiseFlavor => Disguise.Flavor;
+    public HoverTip DisguiseHoverTip => Disguise.HoverTip;
+    public IEnumerable<IHoverTip> DisguiseHoverTips => Disguise.HoverTips;
 
     public override bool HasUponPickupEffect => true;
     public override LocString Title => IsRevealed ? base.Title : Disguise.Title;

@@ -6,9 +6,10 @@ using MegaCrit.Sts2.Core.ValueProps;
 
 namespace PerfectCurse.Cards.Curses;
 
+[Pool(typeof(CurseCardPool))]
 public sealed class Shackles : PerfectCurseCard, IImmediateCurseEffect
 {
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(3m, ValueProp.Move)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(3m, ValueProp.Unpowered)];
 
     public override async Task AfterCardPlayed(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {

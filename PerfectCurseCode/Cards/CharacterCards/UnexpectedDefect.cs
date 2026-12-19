@@ -42,7 +42,7 @@ public sealed class UnexpectedDefect : PerfectCurseContentCard
     {
         var runState = RunState ?? throw new InvalidOperationException("Unexpected Defect requires an active run.");
         var combatState = CombatState ?? throw new InvalidOperationException("Unexpected Defect requires an active combat.");
-        var index = runState.Rng.CombatCardGeneration.NextInt(9);
+        var index = runState.Rng.CombatCardGeneration.NextInt(13);
         return index switch
         {
             0 => combatState.CreateCard<Plague>(Owner),
@@ -53,7 +53,11 @@ public sealed class UnexpectedDefect : PerfectCurseContentCard
             5 => combatState.CreateCard<SelfAbasement>(Owner),
             6 => combatState.CreateCard<Gluttony>(Owner),
             7 => combatState.CreateCard<Dissociation>(Owner),
-            _ => combatState.CreateCard<Blank>(Owner)
+            8 => combatState.CreateCard<Blank>(Owner),
+            9 => combatState.CreateCard<BurningAlive>(Owner),
+            10 => combatState.CreateCard<Theft>(Owner),
+            11 => combatState.CreateCard<Parasite>(Owner),
+            _ => combatState.CreateCard<Assimilation>(Owner)
         };
     }
 

@@ -11,7 +11,7 @@ namespace PerfectCurse.Relics.Cursed;
 [Pool(typeof(SharedRelicPool))]
 public sealed class CursedPlanisphere : CursedRelic<Planisphere>
 {
-    public override RelicRarity Rarity => RelicRarity.Common;
+    public override RelicRarity Rarity => RelicRarity.Uncommon;
     protected override IEnumerable<DynamicVar> CanonicalVars => [new DynamicVar("HpLoss", 1m)];
 
     public override async Task AfterRoomEntered(AbstractRoom room)

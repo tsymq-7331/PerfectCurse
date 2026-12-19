@@ -10,7 +10,7 @@ namespace PerfectCurse.Relics.Cursed;
 [Pool(typeof(SharedRelicPool))]
 public sealed class MaggotyBread : CursedRelic<Bread>
 {
-    public override RelicRarity Rarity => RelicRarity.Common;
+    public override RelicRarity Rarity => RelicRarity.Shop;
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
         new DynamicVar("FirstTurnEnergy", 2m),

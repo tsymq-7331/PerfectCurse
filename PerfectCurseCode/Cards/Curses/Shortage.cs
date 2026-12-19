@@ -4,6 +4,7 @@ using PerfectCurse.Powers;
 
 namespace PerfectCurse.Cards.Curses;
 
+[Pool(typeof(CurseCardPool))]
 public sealed class Shortage : PerfectCurseCard, IImmediateCurseEffect
 {
     public override bool HasTurnEndInHandEffect => true;

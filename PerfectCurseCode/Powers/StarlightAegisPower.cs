@@ -16,6 +16,6 @@ public sealed class StarlightAegisPower : PerfectCursePower
     {
         if (card.Owner.Creature != Owner || card.Type != CardType.Curse) return;
         Flash();
-        await CreatureCmd.GainBlock(Owner, Amount, ValueProp.Move, null);
+        await CreatureCmd.GainBlock(Owner, Amount, ValueProp.Unpowered, null);
     }
 }

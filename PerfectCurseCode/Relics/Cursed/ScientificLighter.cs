@@ -13,8 +13,8 @@ namespace PerfectCurse.Relics.Cursed;
 [Pool(typeof(SharedRelicPool))]
 public sealed class ScientificLighter : CursedRelic<MysticLighter>
 {
-    public override RelicRarity Rarity => RelicRarity.Common;
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new DynamicVar("DamageLoss", 9m)];
+    public override RelicRarity Rarity => RelicRarity.Shop;
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new DynamicVar("DamageLoss", 5m)];
 
     public override decimal ModifyDamageAdditive(
         Creature? target,

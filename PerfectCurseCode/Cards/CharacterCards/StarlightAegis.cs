@@ -12,7 +12,7 @@ namespace PerfectCurse.Cards.CharacterCards;
 [Pool(typeof(RegentCardPool))]
 public sealed class StarlightAegis : PerfectCurseContentCard
 {
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new BlockVar(5m, ValueProp.Move)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new BlockVar(5m, ValueProp.Unpowered)];
 
     public StarlightAegis() : base(0, CardType.Power, CardRarity.Uncommon, TargetType.Self) { }
 

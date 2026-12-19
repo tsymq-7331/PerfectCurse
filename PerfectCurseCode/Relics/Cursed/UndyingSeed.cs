@@ -12,7 +12,7 @@ namespace PerfectCurse.Relics.Cursed;
 [Pool(typeof(SharedRelicPool))]
 public sealed class UndyingSeed : CursedRelic<GhostSeed>
 {
-    public override RelicRarity Rarity => RelicRarity.Common;
+    public override RelicRarity Rarity => RelicRarity.Shop;
 
     public override Task AfterCardEnteredCombat(CardModel card)
     {

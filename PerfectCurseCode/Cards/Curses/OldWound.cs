@@ -6,9 +6,10 @@ using MegaCrit.Sts2.Core.ValueProps;
 
 namespace PerfectCurse.Cards.Curses;
 
+[Pool(typeof(CurseCardPool))]
 public sealed class OldWound : PerfectCurseCard, IImmediateCurseEffect
 {
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(1m, ValueProp.Unblockable)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(1m, ValueProp.Unblockable | ValueProp.Unpowered)];
 
     public override async Task AfterCardPlayed(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {

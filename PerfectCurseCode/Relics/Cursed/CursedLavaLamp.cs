@@ -18,7 +18,7 @@ public sealed class CursedLavaLamp : CursedRelic<LavaLamp>
 {
     private bool _tookDamageThisCombat;
 
-    public override RelicRarity Rarity => RelicRarity.Common;
+    public override RelicRarity Rarity => RelicRarity.Shop;
 
     public override Task AfterRoomEntered(AbstractRoom room)
     {
